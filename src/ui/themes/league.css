@@ -707,3 +707,4 @@
 @media (min-width: 900px) {
   [data-look="league"] .hud { width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box; }
 }
+[data-look="league"] .sub__body > :is(.waiting, .muted) { text-align: center; }
