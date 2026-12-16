@@ -1,8 +1,18 @@
-import { expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { mulberry32 } from "../../core/rng";
 import { LIVE_GAMES } from "../registry";
 import type { LiveSpec } from "../types";
 import { hasBot, makeBot } from "./bots";
 import { COLS, initC4, stepC4 } from "./connect4";
+
+// The CPUs use Math.random on purpose (they're built to make the odd mistake).
+// Seed it so these tests check behaviour, not luck: unseeded, the Cycles CPU
+// occasionally crashed into an idle player and the suite failed at random.
+beforeEach(() => {
+  const r = mulberry32(12345);
+  vi.spyOn(Math, "random").mockImplementation(r);
+});
+afterEach(() => vi.restoreAllMocks());
 
 test("every live game has a CPU, and a CPU-vs-idle game runs to an end without errors", () => {
   for (const g of LIVE_GAMES) {
