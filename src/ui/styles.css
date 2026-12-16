@@ -1050,3 +1050,13 @@ input[type="range"] { width: min(220px, 40vw); accent-color: var(--p1); }
 .live:has(.live__outcome) > :not(.live__outcome) { animation: hit-stop 0.6s ease-out both; }
 @keyframes hit-stop { 0% { filter: brightness(2.2) saturate(0); transform: scale(1.03); } 30% { filter: brightness(1.2) saturate(0.6); transform: scale(1.03); } 100% { filter: saturate(0.55) brightness(0.8); transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .callout, .over, .live:has(.live__outcome) > * { animation: none !important; } .callout { opacity: 1; } }
+
+/* ---- Ranked ---- */
+.ranked-signup, .ranked-lobby { display: grid; gap: 0.75rem; justify-items: center; text-align: center; max-width: 32rem; margin: 0 auto; }
+.ranked-signup input { font: inherit; padding: 0.5rem 0.75rem; min-width: 16rem; }
+.ranked-over.is-win h2 { color: var(--good, #3ddc84); }
+.ranked-over.is-loss h2 { color: var(--bad, #ff5c5c); }
+.ranked-match { display: grid; gap: 1rem; }
+.ranked-head { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.ranked-result { text-align: center; }
+.linkish { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
