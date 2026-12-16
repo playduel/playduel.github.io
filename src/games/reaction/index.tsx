@@ -13,8 +13,10 @@ import {
 } from "./puzzle";
 
 type Stage = "wait" | "go" | "feedback";
+/** Matches duel-server's ReactionJudge.MIN_HUMAN_MS. */
+const MIN_HUMAN_MS = 100;
 
-function Reaction({ puzzle, onFinish, onProgress }: GameProps<ReactionPuzzle>) {
+function Reaction({ puzzle, onFinish, onProgress, onAction }: GameProps<ReactionPuzzle>) {
   const finish = useFinishOnce(onFinish);
   const [attempt, setAttempt] = useState(0);
   const [stage, setStage] = useState<Stage>("wait");
@@ -30,7 +32,12 @@ function Reaction({ puzzle, onFinish, onProgress }: GameProps<ReactionPuzzle>) {
     setTimes(next);
     setMessage(msg);
     setStage("feedback");
-    if (next.length === ATTEMPTS) setTimeout(() => finish(averageMs(next)), 900);
+    if (next.length === ATTEMPTS) {
+      // Under 100 ms is anticipation, not reaction: counted as a false start,
+      // which is also what the ranked server would otherwise reject.
+      onAction?.({ timesMs: next.map((t) => (t < MIN_HUMAN_MS ? PENALTY_MS : t)) });
+      setTimeout(() => finish(averageMs(next)), 900);
+    }
     else setTimeout(() => { setAttempt((a) => a + 1); setStage("wait"); }, 900);
   };
 

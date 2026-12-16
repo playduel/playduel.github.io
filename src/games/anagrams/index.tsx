@@ -9,7 +9,7 @@ type Flash = { id: number; text: string; good: boolean };
 
 const REASONS = { short: "3 letters minimum", used: "Already found", unknown: "Not in the word list", letters: "Use the tiles" } as const;
 
-function Anagrams({ puzzle, onFinish, onProgress }: GameProps<AnagramsPuzzle>) {
+function Anagrams({ puzzle, onFinish, onProgress, onAction }: GameProps<AnagramsPuzzle>) {
   const finish = useFinishOnce(onFinish);
   /** Tile order on screen (indexes into puzzle.letters); shuffling only changes this. */
   const [order, setOrder] = useState(() => puzzle.letters.map((_, i) => i));
@@ -44,6 +44,7 @@ function Anagrams({ puzzle, onFinish, onProgress }: GameProps<AnagramsPuzzle>) {
     if (!word) return;
     const v = judge(word, puzzle, new Set(found));
     if (v.ok) {
+      onAction?.({ word });
       setFound([word, ...found]);
       setPoints(points + v.points);
       say(`${word.toUpperCase()} +${v.points}`, true);

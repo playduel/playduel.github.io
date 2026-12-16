@@ -78,6 +78,25 @@ Personal bests always work. The world top 10 runs on a free [Supabase](https://s
 
 How it's protected: the table is read-only to the public; the only way to write is the `submit_score` function, which rejects impossible scores per game (e.g. a reaction average under 100 ms) and rate-limits by name. Only new personal bests are submitted. Free projects pause after a week with no traffic; opening the dashboard wakes them.
 
+## Ranked play (duel-server)
+
+Friend matches stay peer-to-peer. **Ranked** matches are refereed by a Java
+server, [esuhail/duel-server](https://github.com/esuhail/duel-server): it pairs
+strangers by Elo rating, picks the seeds, and scores each round from the raw
+actions the games report through `onAction` (each solved problem, word, memory
+level, reaction times, tap times) instead of trusting a self-reported score.
+
+- `src/net/ranked.ts`: client for the server's JSON protocol (guest account,
+  socket, ping, clock-offset estimate). Not a `Transport`: ranked has no rooms
+  and no host, so it talks to the server directly.
+- `src/ui/Ranked.tsx`: sign-up, matchmaking, rounds, results, ranked leaderboard.
+- `src/core/ranked-vectors.json`: seed → puzzle test vectors that both this repo
+  and the server check, so the TypeScript and Java generators can't drift apart.
+  Regenerate with `UPDATE_VECTORS=1 npx vitest run src/core/rankedVectors.test.ts`.
+
+The Ranked screen says "not connected" until `VITE_RANKED_URL` (the server's https address) is set in
+`.env.production`.
+
 ## Sound
 
 All sound effects are synthesised in the browser with the Web Audio API (`src/audio/sfx.ts`): no audio files. They're short and quiet by design, and the Reaction "go" moment is deliberately silent, since we react faster to sound than to light and that would favour the player with audio on.

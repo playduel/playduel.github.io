@@ -24,6 +24,7 @@ export function Home() {
         navigate(`/host/${newRoomId()}`);
       },
     },
+    { label: "Ranked", hint: "Play strangers near your rating", testId: "menu-ranked", onSelect: () => { keep(); navigate("/ranked"); } },
     { label: "Join with code", hint: "Got 4 letters from a friend?", testId: "menu-join", onSelect: () => { keep(); navigate("/join"); } },
     { label: "Same keyboard", hint: "Two players, one device", testId: "menu-local", onSelect: () => navigate("/local") },
     { label: "Practice", hint: "Solo runs, beat your best", testId: "menu-practice", onSelect: () => { keep(); navigate("/practice"); } },

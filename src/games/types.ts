@@ -23,7 +23,22 @@ export interface GameProps<P> {
   onFinish: (score: number) => void;
   /** Call whenever the visible progress changes (optional). */
   onProgress?: (p: Progress) => void;
+  /**
+   * Ranked play: report each checkable action (a solved problem, a word, a
+   * level) as it happens. The ranked server regenerates the puzzle from the
+   * seed and scores these itself, so in ranked the onFinish score is only
+   * shown locally, never trusted.
+   */
+  onAction?: (payload: RankedAction) => void;
 }
+
+/** What each ranked game reports. Shapes must match duel-server's RankedGames. */
+export type RankedAction =
+  | { value: number } // math: one solved answer
+  | { word: string } // anagrams: one submitted word
+  | { colors: string[] } // memory: the input for one level (ends at the first mistake)
+  | { timesMs: number[] } // reaction: all three times, once
+  | { hitsMs: number[] }; // targets: time of every hit, once
 
 /**
  * Every minigame implements this. The match code only ever sees this shape,

@@ -11,7 +11,7 @@ const COLOR_TO_KEY = Object.fromEntries(Object.entries(KEY_TO_COLOR).map(([k, c]
 
 type Stage = { kind: "show"; step: number; lit: boolean } | { kind: "input"; pos: number } | { kind: "between" };
 
-function MemorySequence({ puzzle, onFinish, onProgress }: GameProps<Color[]>) {
+function MemorySequence({ puzzle, onFinish, onProgress, onAction }: GameProps<Color[]>) {
   const finish = useFinishOnce(onFinish);
   const [length, setLength] = useState(START_LENGTH);
   const [stage, setStage] = useState<Stage>({ kind: "between" });
@@ -50,11 +50,13 @@ function MemorySequence({ puzzle, onFinish, onProgress }: GameProps<Color[]>) {
     setFlash(c);
     setTimeout(() => setFlash(null), 150);
     if (c !== puzzle[stage.pos]) {
+      onAction?.({ colors: [...puzzle.slice(0, stage.pos), c] });
       sfx("error");
       return finish(best);
     }
     sfx("pad", c);
     if (stage.pos + 1 < length) return setStage({ kind: "input", pos: stage.pos + 1 });
+    onAction?.({ colors: puzzle.slice(0, length) });
     if (length >= MAX_LENGTH) return finish(length);
     setLength(length + 1);
     setStage({ kind: "between" });

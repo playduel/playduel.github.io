@@ -7,7 +7,7 @@ import { type MathProblem, createMathPuzzle } from "./puzzle";
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "C"];
 
-function QuickMath({ puzzle, onFinish, onProgress }: GameProps<MathProblem[]>) {
+function QuickMath({ puzzle, onFinish, onProgress, onAction }: GameProps<MathProblem[]>) {
   const finish = useFinishOnce(onFinish);
   const [index, setIndex] = useState(0);
   const [input, setInput] = useState("");
@@ -35,6 +35,7 @@ function QuickMath({ puzzle, onFinish, onProgress }: GameProps<MathProblem[]>) {
     setLastRight(next === target);
     sfx(next === target ? "correct" : "wrong", 1);
     if (next === target) {
+      onAction?.({ value: p.answer });
       setIndex((i) => Math.min(i + 1, puzzle.length - 1));
       if (index + 1 >= puzzle.length) finish(index + 1);
     } else {
