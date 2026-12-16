@@ -721,11 +721,13 @@ kbd.p2 { background: var(--p2); }
   .reaction--go .reaction__label { font-size: 180px; }
   .dot { width: 26px; height: 26px; }
 
-  .math { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: auto 1fr; gap: 20px 32px; align-items: center; }
+  /* Problem (and the "next" preview under it) on the left, keypad on the right. */
+  .math { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: auto auto auto; align-content: center; gap: 20px 32px; align-items: center; }
   .math__solved { grid-column: 1 / -1; justify-self: start; font-size: 22px; }
-  .math__problem { font-size: clamp(56px, 6vw, 96px); padding: 40px 16px; }
-  .numpad { margin: 0; gap: 12px; }
-  .numpad { max-height: none; height: min(70cqh, 640px); }
+  .math__problem { grid-column: 1; grid-row: 2; font-size: clamp(56px, 6vw, 96px); padding: 40px 16px; }
+  .math__next { grid-column: 1; grid-row: 3; align-self: start; }
+  .numpad { grid-column: 2; grid-row: 2 / 4; margin: 0; gap: 12px; }
+  .numpad { max-height: none; height: min(64cqh, 600px); }
   .numpad__key { min-height: 0; font-size: 38px; }
 
   .targets { min-height: 0; }
@@ -922,7 +924,8 @@ input[type="range"] { width: min(220px, 40vw); accent-color: var(--p1); }
   .countflash .numpad__key { min-height: 64px; }
 }
 @media (min-width: 1024px) and (min-height: 760px) {
-  .five__grid { width: min(100cqw, (100cqh - 260px) * 5 / 6, 500px); }
+  /* 260px left the bigger desktop keyboard hanging off the bottom of a 900px-tall window. */
+  .five__grid { width: min(100cqw, (100cqh - 340px) * 5 / 6, 500px); }
   .five__top { width: min(100%, 500px); }
   .five__keys { width: min(100%, 720px); }
   .five__key { max-width: 62px; min-height: 58px; font-size: 16px; }
