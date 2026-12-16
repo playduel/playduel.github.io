@@ -94,7 +94,7 @@ level, reaction times, tap times) instead of trusting a self-reported score.
   and the server check, so the TypeScript and Java generators can't drift apart.
   Regenerate with `UPDATE_VECTORS=1 npx vitest run src/core/rankedVectors.test.ts`.
 
-Ranked is hidden until `VITE_RANKED_URL` (the server's https address) is set in
+The Ranked screen says "not connected" until `VITE_RANKED_URL` (the server's https address) is set in
 `.env.production`.
 
 ## Sound
