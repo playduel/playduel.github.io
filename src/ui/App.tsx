@@ -15,6 +15,7 @@ import { useHashRoute } from "./router";
 import { useSeamShift } from "./seam";
 import "./themes/arcade.css";
 import "./themes/looks.css";
+import "./themes/league.css";
 import "./styles.css";
 
 export function App() {
