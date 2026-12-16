@@ -1060,3 +1060,4 @@ input[type="range"] { width: min(220px, 40vw); accent-color: var(--p1); }
 .ranked-head { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .ranked-result { text-align: center; }
 .linkish { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+.ranked-versus { display: flex; gap: 1rem; justify-content: space-between; align-items: center; flex-wrap: wrap; }

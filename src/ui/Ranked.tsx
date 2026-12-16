@@ -18,6 +18,7 @@ import { CountdownNumber } from "./arena";
 import { GamePlayer } from "./GamePlayer";
 import { loadName } from "./hooks";
 import { Screen } from "./Menu";
+import { QuitButton } from "./QuitButton";
 import { navigate } from "./router";
 
 type RoundStart = Extract<ServerMessage, { type: "roundStart" }>;
@@ -208,14 +209,29 @@ function RankedMatch({ view, client, me, onUpdate }: {
     if (now < startLocal) {
       body = <CountdownNumber msLeft={startLocal - now} />;
     } else if (!view.done) {
-      body = (
-        <GamePlayer
-          key={`${round.round}/${round.attempt}`}
-          game={getGame(round.gameId)}
-          seed={round.seed}
-          onAction={(a) => client.answer(round.round, round.attempt, a)}
-          onFinish={() => onUpdate((v) => (v.kind === "match" ? { ...v, done: true } : v))}
-        />
+      // Same full-screen arena/stage wrapper as Practice and friend matches:
+      // the games size themselves from it (Target Tap's play area has no
+      // height of its own on wide screens).
+      return (
+        <div className="arena arena--solo">
+          <main className="stage">
+            <GamePlayer
+              key={`${round.round}/${round.attempt}`}
+              game={getGame(round.gameId)}
+              seed={round.seed}
+              onAction={(a) => client.answer(round.round, round.attempt, a)}
+              onFinish={() => onUpdate((v) => (v.kind === "match" ? { ...v, done: true } : v))}
+              quit={<QuitButton warning="Leaving a ranked match counts as a loss." onQuit={() => client.quit()} />}
+              versus={
+                <div className="ranked-versus">
+                  <span>{me} <b>{wins.you}</b></span>
+                  <span><b>{wins.opponent}</b> {opponent.nickname}</span>
+                  {view.away && <span className="muted" role="status">{opponent.nickname} disconnected</span>}
+                </div>
+              }
+            />
+          </main>
+        </div>
       );
     }
   }
