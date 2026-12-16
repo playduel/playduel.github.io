@@ -12,6 +12,7 @@ export interface Settings {
 }
 
 export const LOOKS = [
+  { id: "league", name: "Match Day" },
   { id: "hall", name: "Arcade Hall" },
   { id: "crt", name: "CRT" },
   { id: "neon", name: "Neon Sign" },
@@ -21,13 +22,20 @@ export const LOOKS = [
 export type Look = (typeof LOOKS)[number]["id"];
 
 const KEY = "duel:settings";
-const DEFAULTS: Settings = { sound: true, volume: 0.5, scanlines: true, look: "hall" };
+const DEFAULTS: Settings = { sound: true, volume: 0.5, scanlines: true, look: "league" };
+/** Bumped when the default look changes, so saved settings pick up the new default once. */
+const LOOK_VERSION = 2;
 // ?look=pinball in the URL switches look for this device (handy for comparing).
 const urlLook = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("look");
 
 function load(): Settings {
   try {
-    return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Settings>) };
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Settings> & { lookVersion?: number };
+    // Older saves recorded the old default look; move them to Match Day once.
+    // Anyone who picks another look afterwards keeps it.
+    if ((saved.lookVersion ?? 1) < LOOK_VERSION) delete saved.look;
+    delete saved.lookVersion;
+    return { ...DEFAULTS, ...saved };
   } catch {
     return DEFAULTS;
   }
@@ -51,7 +59,7 @@ export const getSettings = () => current;
 
 export function updateSettings(patch: Partial<Settings>) {
   current = { ...current, ...patch };
-  localStorage.setItem(KEY, JSON.stringify(current));
+  localStorage.setItem(KEY, JSON.stringify({ ...current, lookVersion: LOOK_VERSION }));
   apply();
   subs.forEach((f) => f());
 }

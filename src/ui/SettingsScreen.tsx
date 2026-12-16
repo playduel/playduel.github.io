@@ -53,13 +53,14 @@ export function SettingsScreen() {
           </div>
         </div>
 
-        <div className="setting">
+        {/* Only the CRT-style looks draw scanlines. */}
+        {(s.look === "hall" || s.look === "crt") && <div className="setting">
           <span className="setting__label">Scanlines</span>
           <span className="setting__hint">The CRT line effect over the screen.</span>
           <button className={s.scanlines ? "toggle is-on" : "toggle"} role="switch" aria-checked={s.scanlines} onClick={() => { sfx("key"); updateSettings({ scanlines: !s.scanlines }); }}>
             {s.scanlines ? "On" : "Off"}
           </button>
-        </div>
+        </div>}
 
         <div className="setting">
           <span className="setting__label">Personal bests</span>
