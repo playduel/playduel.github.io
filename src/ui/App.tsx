@@ -7,6 +7,7 @@ import { SettingsScreen } from "./SettingsScreen";
 import { LocalMatch } from "./LocalMatch";
 import { HostPage, JoinPage } from "./MatchPages";
 import { Practice } from "./Practice";
+import { Ranked, RankedLeaderboard } from "./Ranked";
 import { ProfileScreen } from "./Profile";
 import { XpToasts } from "./XpToast";
 import { Field } from "./arena";
@@ -37,5 +38,7 @@ function Screen() {
   if (page === "host" && arg) return <HostPage roomId={normalizeCode(arg)} />;
   if (page === "join" && arg) return <JoinPage roomId={normalizeCode(arg)} />;
   if (page === "local") return <LocalMatch />;
+  if (page === "ranked" && arg === "leaderboard") return <RankedLeaderboard />;
+  if (page === "ranked") return <Ranked />;
   return <Home />;
 }
