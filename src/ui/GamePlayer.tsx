@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useMemo } from "react";
 import { sfx } from "../audio/sfx";
-import type { MiniGame, Progress } from "../games/types";
+import type { MiniGame, Progress, RankedAction } from "../games/types";
 import { useCountdown } from "../games/hooks";
 
 /**
@@ -13,6 +13,7 @@ export function GamePlayer({
   seed,
   onFinish,
   onProgress,
+  onAction,
   versus,
   live,
   quit,
@@ -21,6 +22,8 @@ export function GamePlayer({
   seed: number;
   onFinish: (score: number) => void;
   onProgress?: (p: Progress) => void;
+  /** Ranked: each checkable action goes to the server. */
+  onAction?: (a: RankedAction) => void;
   versus?: ReactNode;
   /** For live games: the shared board, rendered instead of a solo game. */
   live?: ReactNode;
@@ -48,7 +51,7 @@ export function GamePlayer({
       {live ?? (
         <>
           {versus}
-          <Component puzzle={puzzle} onFinish={onFinish} onProgress={onProgress} />
+          <Component puzzle={puzzle} onFinish={onFinish} onProgress={onProgress} onAction={onAction} />
         </>
       )}
     </div>

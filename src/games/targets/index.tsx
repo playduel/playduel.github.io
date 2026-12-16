@@ -5,11 +5,16 @@ import { useFinishOnce, useReportProgress, useTimeUp } from "../hooks";
 import { type GameProps, defineGame } from "../types";
 import { TARGET_COUNT, TARGET_TIME_LIMIT, type Point, createTargetsPuzzle, timeoutScore } from "./puzzle";
 
-function TargetTap({ puzzle, onFinish, onProgress }: GameProps<Point[]>) {
+function TargetTap({ puzzle, onFinish, onProgress, onAction }: GameProps<Point[]>) {
   const finish = useFinishOnce(onFinish);
   const [hit, setHit] = useState(0);
   const startedAt = useRef(performance.now());
-  useTimeUp(TARGET_TIME_LIMIT, () => finish(timeoutScore(hit)));
+  const hits = useRef<number[]>([]);
+  const report = () => onAction?.({ hitsMs: hits.current });
+  useTimeUp(TARGET_TIME_LIMIT, () => {
+    if (hit < TARGET_COUNT) report();
+    finish(timeoutScore(hit));
+  });
 
   useReportProgress(onProgress, {
     fraction: hit / TARGET_COUNT,
@@ -23,8 +28,13 @@ function TargetTap({ puzzle, onFinish, onProgress }: GameProps<Point[]>) {
     e.stopPropagation();
     sfx("pop");
     const next = hit + 1;
+    const at = Math.round(e.timeStamp - startedAt.current);
+    hits.current = [...hits.current, at];
     setHit(next);
-    if (next === TARGET_COUNT) finish(Math.round(e.timeStamp - startedAt.current));
+    if (next === TARGET_COUNT) {
+      report();
+      finish(at);
+    }
   };
 
   return (
