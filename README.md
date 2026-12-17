@@ -1,8 +1,10 @@
 # Duel!
 
-A 1v1 minigame showdown in the browser. One player hits **Quick duel** and shares a 4-letter room code (or link / QR code), a friend punches it in, and they play a best-of-3 or best-of-5 of quick games. No accounts, no install, no game server: the two browsers talk directly over WebRTC.
+A 1v1 minigame site: 25 short games, best of 3 or best of 5. One player taps **Quick duel** and shares a 4-letter room code (or link, or QR code), and a friend joins from their own phone. Friend matches need no account and no game server: the two browsers talk directly over WebRTC. **Ranked** matches against strangers go through a Java server, [duel-server](https://github.com/esuhail/duel-server).
 
-**Play:** https://esuhail.github.io/duel/
+**Play:** https://playduel.github.io
+
+<img src="docs/home.png" alt="Duel home screen on a phone" width="280">
 
 **Same keyboard mode:** two players on one device: Reaction (P1 `A`, P2 `L`) plus every live game below (P1 `WASD`, P2 arrows). It runs the same match reducer with no networking at all.
 
@@ -10,7 +12,7 @@ A 1v1 minigame showdown in the browser. One player hits **Quick duel** and share
 
 **Live games** (you play *against* each other in real time): Light Cycles, Snake Duel, Tug of War, Connect Four, Dots and Boxes, Pong, Jump Rope, Rock Paper Scissors.
 
-Pick which games a match can use with `?games=`, e.g. `https://esuhail.github.io/duel/?games=pong,maze,five`.
+Pick which games a match can use with `?games=`, e.g. `https://playduel.github.io/?games=pong,maze,five`.
 
 ## Run it
 
